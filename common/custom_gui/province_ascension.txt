@@ -1,0 +1,131 @@
+# ============================================================================
+#  Province Ascension Toolkit - province panel development buttons
+#
+#  Two manual buttons on the province panel:
+#      province_ascension_prov_100  -> +100 to base tax / production / manpower
+#      province_ascension_prov_max  -> set all three to 9999
+#
+#  Both cap at 9999 without loops:
+#      if base_tax >= 9900 and < 9999 -> set 9999
+#      else (still < 9999) -> +100
+#  The outer NOT = { base_tax = 9999 } guard means "currently below 9999".
+#
+#  Scope of this gui (see common/custom_gui/example.txt in the vanilla game):
+#      provinceview.gui -> province_window   ROOT = clicked province
+#                                            FROM = country that clicked
+#
+#  FORMAT NOTE - the top level key is the object TYPE, the identifier is "name":
+#      custom_button = { name = my_button ... }
+#  Writing "my_button = { name = my_button }" is silently ignored and the game
+#  logs "Scripted button my_button hasn't been defined in common/custom_gui!".
+#
+#  The automatic/monthly construction lives in the country event, not here.
+# ============================================================================
+
+# ------------------------------------------------------------- develop ----
+custom_button = {
+	name = province_ascension_prov_100
+
+	# Visible on any province owned by a human player. The monthly construction
+	# pass and the country decisions only touch cores, but this button is an
+	# explicit manual action for the clicked province.
+	potential = {
+		owner = { ai = no }
+	}
+
+	# Enabled when gold and all three monarch powers can pay, and at least one
+	# of the three stats is still below the 9999 cap.
+	trigger = {
+		owner = {
+			treasury = 1000
+			adm_power = 100
+			dip_power = 100
+			mil_power = 100
+		}
+		OR = {
+			NOT = { base_tax = 9999 }
+			NOT = { base_production = 9999 }
+			NOT = { base_manpower = 9999 }
+		}
+	}
+
+	effect = {
+		owner = {
+			add_treasury = -1000
+			add_adm_power = -100
+			add_dip_power = -100
+			add_mil_power = -100
+		}
+
+		if = {
+			limit = { NOT = { base_tax = 9999 } }
+			if = {
+				limit = { base_tax = 9900 }
+				set_base_tax = 9999
+			}
+			else = {
+				add_base_tax = 100
+			}
+		}
+		if = {
+			limit = { NOT = { base_production = 9999 } }
+			if = {
+				limit = { base_production = 9900 }
+				set_base_production = 9999
+			}
+			else = {
+				add_base_production = 100
+			}
+		}
+		if = {
+			limit = { NOT = { base_manpower = 9999 } }
+			if = {
+				limit = { base_manpower = 9900 }
+				set_base_manpower = 9999
+			}
+			else = {
+				add_base_manpower = 100
+			}
+		}
+	}
+
+	tooltip = province_ascension_prov_100_tt
+}
+
+# ------------------------------------------------------------ maximize ----
+custom_button = {
+	name = province_ascension_prov_max
+
+	# Same visibility rule as the first button: any human-owned province.
+	potential = {
+		owner = { ai = no }
+	}
+
+	trigger = {
+		owner = {
+			treasury = 25000
+			adm_power = 400
+			dip_power = 400
+			mil_power = 400
+		}
+		OR = {
+			NOT = { base_tax = 9999 }
+			NOT = { base_production = 9999 }
+			NOT = { base_manpower = 9999 }
+		}
+	}
+
+	effect = {
+		owner = {
+			add_treasury = -25000
+			add_adm_power = -400
+			add_dip_power = -400
+			add_mil_power = -400
+		}
+		set_base_tax = 9999
+		set_base_production = 9999
+		set_base_manpower = 9999
+	}
+
+	tooltip = province_ascension_prov_max_tt
+}

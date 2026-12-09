@@ -1,0 +1,18 @@
+# ============================================================================
+#  Province Ascension Toolkit - monthly hook for automatic construction
+#
+#  NOTE: files in common/on_actions are NOT wrapped in an "on_actions" block.
+#  The vanilla 00_on_actions.txt starts directly with "on_startup".
+#  Wrapping it makes the parser treat the name as an unknown effect type:
+#      "Unknown effect type. Key: on_monthly_pulse"
+#
+#  Vanilla on_monthly_pulse is empty, so overriding it here costs nothing.
+#  The event it fires is limited to human players (ai = no) and to countries
+#  that still have something to build and can pay for it.
+# ============================================================================
+
+on_monthly_pulse = {
+	events = {
+		province_ascension.1
+	}
+}

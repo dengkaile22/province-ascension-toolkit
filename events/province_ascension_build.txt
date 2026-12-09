@@ -1,0 +1,159 @@
+# ============================================================================
+#  Province Ascension Toolkit - automatic construction
+#
+#  One pass = build EVERYTHING that can be built, in every CORE province of
+#  ours, until the treasury cannot pay for the next building.
+#  Subjects and our non-core (territorial) provinces are ignored.
+#
+#  MODULE LAYOUT (changed in 1.1.0):
+#  the per-province logic used to be copy-pasted twice in this file (own land
+#  and subject land, 371 statements each). It now lives once in
+#      common/scripted_effects/zz_province_ascension_effects.txt
+#  as "province_ascension_build_province", so a price change is a ONE-line edit.
+#
+#  Every building is paid at its OWN base cost from common/buildings/00_buildings.txt.
+#
+#  Forts are prioritised highest-first: 4 (800) -> 3 (600) -> 2 (400) -> 1 (200),
+#  so a province gets a level 4 fort straight away, and an existing lower fort
+#  is upgraded straight to level 4.
+# ============================================================================
+
+namespace = province_ascension
+
+country_event = {
+	id = province_ascension.1
+	title = none
+	desc = none
+	picture = none
+
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		treasury = 100
+	}
+
+	immediate = {
+
+		# ============================================ own CORE provinces only ----
+		# Subjects are intentionally ignored: their land is not built by us.
+		# Non-core (territorial) provinces of ours are skipped as well.
+		every_owned_province = {
+			limit = {
+				is_core = ROOT
+			}
+			province_ascension_build_province = yes
+		}
+	}
+
+	option = { }
+}
+
+# ============================================================================
+#  province_ascension.2 - manual-click confirmation
+#
+#  Fired ONLY by the country decisions (never by the monthly pulse), so the
+#  player always gets visible feedback when they click "build now" / "nation
+#  build". If the realm is already fully built, the popup explains why nothing
+#  changed instead of leaving the click looking broken.
+# ============================================================================
+
+country_event = {
+	id = province_ascension.2
+	title = province_ascension_done_title
+	desc = province_ascension_done_desc
+	picture = TRADEGOODS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = province_ascension_done_ok
+	}
+}
+
+# ============================================================================
+#  province_ascension.3 - nationwide development +100
+#  province_ascension.4 - nationwide development to 9999
+#
+#  Fired by the development decisions AFTER the decision has deducted gold and
+#  monarch power. Both only touch our own CORE provinces (subjects and
+#  non-core provinces are ignored), matching the construction pass.
+# ============================================================================
+
+country_event = {
+	id = province_ascension.3
+	title = none
+	desc = none
+	picture = none
+
+	hidden = yes
+	is_triggered_only = yes
+
+	# No human-only trigger here: only the development decision fires it, and
+	# that decision has ai_will_do = 0, so the AI never reaches this event.
+
+	immediate = {
+		every_owned_province = {
+			limit = {
+				is_core = ROOT
+			}
+			if = {
+				limit = { NOT = { base_tax = 9999 } }
+				if = {
+					limit = { base_tax = 9900 }
+					set_base_tax = 9999
+				}
+				else = {
+					add_base_tax = 100
+				}
+			}
+			if = {
+				limit = { NOT = { base_production = 9999 } }
+				if = {
+					limit = { base_production = 9900 }
+					set_base_production = 9999
+				}
+				else = {
+					add_base_production = 100
+				}
+			}
+			if = {
+				limit = { NOT = { base_manpower = 9999 } }
+				if = {
+					limit = { base_manpower = 9900 }
+					set_base_manpower = 9999
+				}
+				else = {
+					add_base_manpower = 100
+				}
+			}
+		}
+	}
+
+	option = { }
+}
+
+country_event = {
+	id = province_ascension.4
+	title = none
+	desc = none
+	picture = none
+
+	hidden = yes
+	is_triggered_only = yes
+
+	# Only the development decision fires this; ai_will_do = 0 keeps the AI out.
+
+	immediate = {
+		every_owned_province = {
+			limit = {
+				is_core = ROOT
+			}
+			set_base_tax = 9999
+			set_base_production = 9999
+			set_base_manpower = 9999
+		}
+	}
+
+	option = { }
+}

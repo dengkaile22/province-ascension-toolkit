@@ -1,0 +1,69 @@
+# ============================================================================
+#  Province Ascension Toolkit - nationwide construction
+#
+#  NO fixed gold price is preset anywhere in this file.
+#
+#  Both decisions trigger the hidden event province_ascension.1 and then the
+#  visible confirmation event province_ascension.2 (so a click always gives
+#  feedback, even if the realm is already fully built). The build event runs
+#  common/scripted_effects/zz_province_ascension_effects.txt once over every
+#  own CORE province (subjects and non-core provinces are ignored). Each
+#  building is paid at its OWN base cost from common/buildings/00_buildings.txt:
+#
+#      tier-1 buildings .............. 100
+#      upgrades (tier 2 / 3) ......... 200 / 300 / 400
+#      university .................... 300
+#      state house / manufactories ... 500
+#      forts 4 / 3 / 2 / 1 ........... 800 / 600 / 400 / 200
+#
+#  The pass simply stops when the treasury cannot pay for the next building,
+#  so the player never needs to know a total figure in advance.
+#
+#  province_ascension_nation_100 and province_ascension_nation_max now do the
+#  same thing. Both IDs are kept so existing saves and muscle memory survive.
+# ============================================================================
+
+country_decisions = {
+
+	# ------------------------------------------------- nationwide build ----
+	province_ascension_nation_100 = {
+		major = yes
+
+		# No potential gate: AI never takes it (ai_will_do = 0) and the build
+		# event itself is human-only (ai = no in its trigger).
+		# 100 ducats is the floor: the build pass needs at least that to place
+		# the cheapest building. The event itself enforces the same value.
+		allow = {
+			treasury = 100
+		}
+
+		effect = {
+			custom_tooltip = province_ascension_build_order_tt
+			country_event = { id = province_ascension.1 }
+			country_event = { id = province_ascension.2 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# --------------------------------------------------- same pass, alias ----
+	province_ascension_nation_max = {
+		major = yes
+
+		allow = {
+			treasury = 100
+		}
+
+		effect = {
+			custom_tooltip = province_ascension_build_order_tt
+			country_event = { id = province_ascension.1 }
+			country_event = { id = province_ascension.2 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

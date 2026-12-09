@@ -1,0 +1,68 @@
+# ============================================================================
+#  Province Ascension Toolkit - nationwide development
+#
+#  Both decisions only touch our own CORE provinces (subjects and non-core
+#  provinces are ignored). The decision effect pays the price once in country
+#  scope, then fires a hidden event that walks the provinces:
+#      province_ascension_dev_100 -> province_ascension.3 (+100, cap 9999)
+#      province_ascension_dev_max -> province_ascension.4 (set 9999)
+#
+#  No "potential" gate on purpose: AI never takes them (ai_will_do = 0), and
+#  the events are human-only. Keeping potential empty guarantees the entries
+#  are visible even if a trigger is evaluated in an unexpected context.
+#
+#  Costs (gold / ADM / DIP / MIL):
+#      +100  50000 / 900 / 900 / 900
+#      max  1000000 / 900 / 900 / 900
+# ============================================================================
+
+country_decisions = {
+
+	# ------------------------------------------------------- +100 pass ----
+	province_ascension_dev_100 = {
+		major = yes
+
+		allow = {
+			treasury = 50000
+			adm_power = 900
+			dip_power = 900
+			mil_power = 900
+		}
+
+		effect = {
+			add_treasury = -50000
+			add_adm_power = -900
+			add_dip_power = -900
+			add_mil_power = -900
+			country_event = { id = province_ascension.3 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# ------------------------------------------------------ 9999 pass ----
+	province_ascension_dev_max = {
+		major = yes
+
+		allow = {
+			treasury = 1000000
+			adm_power = 900
+			dip_power = 900
+			mil_power = 900
+		}
+
+		effect = {
+			add_treasury = -1000000
+			add_adm_power = -900
+			add_dip_power = -900
+			add_mil_power = -900
+			country_event = { id = province_ascension.4 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

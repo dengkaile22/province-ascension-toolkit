@@ -1,0 +1,390 @@
+# ============================================================================
+#  Province Ascension Toolkit - shared construction effect (module)
+#
+#  Scope: province.  PAYER: "owner = { ... }" - the province owner pays.
+#         Called only from the country event province_ascension.1 (own CORE
+#         provinces only; subjects and non-core provinces are skipped by the
+#         caller). The province-panel buttons are development buttons and do
+#         not call this module.
+#
+#  NO price is preset anywhere: every add_building is paired with that
+#  building's own base cost from common/buildings/00_buildings.txt.
+#
+#  Called from events/province_ascension_build.txt:
+#      every_owned_province (limit is_core = ROOT)  -> our own core land
+#  so a price change only ever needs ONE edit here.
+# ============================================================================
+
+province_ascension_build_province = {
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			can_build = state_house
+		}
+		add_building = state_house
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			NOT = { has_building = workshop }
+			NOT = { has_building = counting_house }
+			num_free_building_slots = 1
+		}
+		add_building = workshop
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 400 }
+			has_building = workshop
+			NOT = { has_building = counting_house }
+		}
+		add_building = counting_house
+		owner = { add_treasury = -400 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			NOT = { has_building = marketplace }
+			NOT = { has_building = trade_depot }
+			NOT = { has_building = stock_exchange }
+			num_free_building_slots = 1
+		}
+		add_building = marketplace
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			has_building = marketplace
+			NOT = { has_building = trade_depot }
+		}
+		add_building = trade_depot
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 400 }
+			has_building = trade_depot
+			NOT = { has_building = stock_exchange }
+		}
+		add_building = stock_exchange
+		owner = { add_treasury = -400 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			NOT = { has_building = temple }
+			NOT = { has_building = cathedral }
+			num_free_building_slots = 1
+		}
+		add_building = temple
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			has_building = temple
+			NOT = { has_building = cathedral }
+		}
+		add_building = cathedral
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			NOT = { has_building = courthouse }
+			NOT = { has_building = town_hall }
+			num_free_building_slots = 1
+		}
+		add_building = courthouse
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 200 }
+			has_building = courthouse
+			NOT = { has_building = town_hall }
+		}
+		add_building = town_hall
+		owner = { add_treasury = -200 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			NOT = { has_building = barracks }
+			NOT = { has_building = training_fields }
+			num_free_building_slots = 1
+		}
+		add_building = barracks
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			has_building = barracks
+			NOT = { has_building = training_fields }
+		}
+		add_building = training_fields
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 200 }
+			NOT = { has_building = regimental_camp }
+			NOT = { has_building = conscription_center }
+			num_free_building_slots = 1
+		}
+		add_building = regimental_camp
+		owner = { add_treasury = -200 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 400 }
+			has_building = regimental_camp
+			NOT = { has_building = conscription_center }
+		}
+		add_building = conscription_center
+		owner = { add_treasury = -400 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			has_port = yes
+			NOT = { has_building = dock }
+			NOT = { has_building = drydock }
+			num_free_building_slots = 1
+		}
+		add_building = dock
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			has_building = dock
+			NOT = { has_building = drydock }
+		}
+		add_building = drydock
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			has_port = yes
+			NOT = { has_building = shipyard }
+			NOT = { has_building = grand_shipyard }
+			num_free_building_slots = 1
+		}
+		add_building = shipyard
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			has_building = shipyard
+			NOT = { has_building = grand_shipyard }
+		}
+		add_building = grand_shipyard
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 100 }
+			has_port = yes
+			NOT = { has_building = coastal_defence }
+			NOT = { has_building = naval_battery }
+			num_free_building_slots = 1
+		}
+		add_building = coastal_defence
+		owner = { add_treasury = -100 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 200 }
+			has_building = coastal_defence
+			NOT = { has_building = naval_battery }
+		}
+		add_building = naval_battery
+		owner = { add_treasury = -200 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 300 }
+			NOT = { has_building = university }
+			num_free_building_slots = 1
+		}
+		add_building = university
+		owner = { add_treasury = -300 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 800 }
+			NOT = { has_building = fort_18th }
+			OR = {
+				num_free_building_slots = 1
+				has_building = fort_15th
+				has_building = fort_16th
+				has_building = fort_17th
+			}
+		}
+		add_building = fort_18th
+		owner = { add_treasury = -800 }
+	}
+	else_if = {
+		limit = {
+			owner = { treasury = 600 }
+			NOT = { has_building = fort_18th }
+			NOT = { has_building = fort_17th }
+			OR = {
+				num_free_building_slots = 1
+				has_building = fort_15th
+				has_building = fort_16th
+			}
+		}
+		add_building = fort_17th
+		owner = { add_treasury = -600 }
+	}
+	else_if = {
+		limit = {
+			owner = { treasury = 400 }
+			NOT = { has_building = fort_18th }
+			NOT = { has_building = fort_17th }
+			NOT = { has_building = fort_16th }
+			OR = {
+				num_free_building_slots = 1
+				has_building = fort_15th
+			}
+		}
+		add_building = fort_16th
+		owner = { add_treasury = -400 }
+	}
+	else_if = {
+		limit = {
+			owner = { treasury = 200 }
+			NOT = { has_building = fort_18th }
+			NOT = { has_building = fort_17th }
+			NOT = { has_building = fort_16th }
+			NOT = { has_building = fort_15th }
+			num_free_building_slots = 1
+		}
+		add_building = fort_15th
+		owner = { add_treasury = -200 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = naval_supplies
+				trade_goods = fish
+				trade_goods = salt
+			}
+		}
+		add_building = wharf
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = copper
+				trade_goods = iron
+			}
+		}
+		add_building = weapons
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = wool
+				trade_goods = cloth
+				trade_goods = silk
+				trade_goods = dyes
+			}
+		}
+		add_building = textile
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = coffee
+				trade_goods = cotton
+				trade_goods = sugar
+				trade_goods = tobacco
+				trade_goods = tea
+				trade_goods = cocoa
+			}
+		}
+		add_building = plantations
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = ivory
+				trade_goods = slaves
+				trade_goods = spices
+				trade_goods = cloves
+				trade_goods = fur
+				trade_goods = incense
+			}
+		}
+		add_building = tradecompany
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = grain
+				trade_goods = livestock
+				trade_goods = wine
+			}
+		}
+		add_building = farm_estate
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			OR = {
+				trade_goods = paper
+				trade_goods = gems
+				trade_goods = tropical_wood
+				trade_goods = glass
+				trade_goods = chinaware
+			}
+		}
+		add_building = mills
+		owner = { add_treasury = -500 }
+	}
+	if = {
+		limit = {
+			owner = { treasury = 500 }
+			NOT = { province_ascension_has_manufactory = yes }
+			num_free_building_slots = 1
+			trade_goods = coal
+		}
+		add_building = furnace
+		owner = { add_treasury = -500 }
+	}
+}

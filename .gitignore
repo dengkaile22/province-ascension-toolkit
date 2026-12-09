@@ -1,0 +1,12 @@
+# Local editor / backup leftovers
+*.bak
+*.orig
+*.tmp
+Thumbs.db
+desktop.ini
+
+# OpenCode agent scratch
+.opencode/
+
+# SteamCMD working file — publish.ps1 regenerates it with this machine's paths
+workshop/workshop_build_item.vdf

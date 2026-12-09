@@ -1,0 +1,38 @@
+# ============================================================================
+#  Province Ascension Toolkit - automatic construction
+#
+#  Automatic construction no longer needs a toggle. The hidden event
+#  province_ascension.1 is fired every month by on_monthly_pulse for any
+#  human-controlled country, and it builds whatever is missing in that
+#  country's CORE provinces, paying each building's own cost from the treasury.
+#
+#  This decision is a manual "do one pass right now" button. It fires the
+#  hidden build event, then the visible confirmation event province_ascension.2
+#  so a click always produces feedback - even when there was nothing left to
+#  build (the monthly pass already builds everything it can).
+# ============================================================================
+
+country_decisions = {
+
+	province_ascension_build_now = {
+		major = yes
+
+		# No potential gate: AI never takes it (ai_will_do = 0) and the build
+		# event itself is human-only (ai = no in its trigger).
+		# Same floor as the build event: below 100 there is nothing to pay for.
+		allow = {
+			treasury = 100
+		}
+
+		effect = {
+			custom_tooltip = province_ascension_build_now_tt
+			custom_tooltip = province_ascension_build_order_tt
+			country_event = { id = province_ascension.1 }
+			country_event = { id = province_ascension.2 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
